@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harmony Guardian Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">HG</div>
+        <div>
+          <h1>Harmony Guardian</h1>
+          <p>ESP8266 wearable · local control</p>
+        </div>
+      </div>
+      <div class="pill" id="statePill">Connecting…</div>
+    </header>
+
+    <main>
+      <section class="grid metrics">
+        <article class="card metric">
+          <h3>PULSE RATE (BPM)</h3>
+          <p class="value" id="hrValue">--</p>
+        </article>
+        <article class="card metric">
+          <h3>OXYGEN SAT (%)</h3>
+          <p class="value" id="spo2Value">--</p>
+        </article>
+        <article class="card metric">
+          <h3>GSR (0-1023)</h3>
+          <p class="value" id="gsrValue">--</p>
+        </article>
+        <article class="card metric">
+          <h3>MOTION (m/s²)</h3>
+          <p class="value" id="motionValue">--</p>
+        </article>
+      </section>
+
+      <section class="card status">
+        <div class="status-header">
+          <h3>Live Status</h3>
+          <span id="wifiRssi">Wi-Fi: -- dBm</span>
+        </div>
+        <div class="status-body">
+          <div>
+            <p class="label">Warning</p>
+            <p id="warningText">--</p>
+          </div>
+          <div>
+            <p class="label">Emergency</p>
+            <p id="emergencyText">--</p>
+          </div>
+        </div>
+        <div class="chip-row">
+          <span class="chip" id="chipDetect">Sensor Detecting</span>
+          <span class="chip" id="chipFall">Fall</span>
+          <span class="chip" id="chipSOS">SOS</span>
+          <span class="chip" id="chipCloud">Cloud Sync</span>
+        </div>
+      </section>
+
+      <section class="card controls">
+        <h3>Device Controls</h3>
+        <div class="control-group">
+          <h4>LED Ring</h4>
+          <div class="controls-row">
+            <button data-action="ledcalm">Calm (Blue)</button>
+            <button data-action="ledwarning">Warning (Yellow)</button>
+            <button data-action="ledalert">Alert (Green)</button>
+            <button data-action="ledauto" class="outline">Auto</button>
+          </div>
+          <p class="label">Current: <span id="ledStatus">--</span></p>
+        </div>
+
+        <div class="control-group">
+          <h4>Buzzer</h4>
+          <div class="controls-row">
+            <button data-action="buzzeron">ON</button>
+            <button data-action="buzzeroff">OFF</button>
+            <button data-action="buzzerauto" class="outline">Auto</button>
+          </div>
+          <p class="label">Current: <span id="buzzerStatus">--</span></p>
+        </div>
+
+        <div class="control-group">
+          <h4>Vibration Motor</h4>
+          <div class="controls-row">
+            <button data-action="vibon">ON</button>
+            <button data-action="viboff">OFF</button>
+            <button data-action="vibauto" class="outline">Auto</button>
+          </div>
+          <p class="label">Current: <span id="vibrationStatus">--</span></p>
+        </div>
+
+        <div class="control-group">
+          <h4>Alerts</h4>
+          <div class="controls-row">
+            <button data-action="sos" class="danger">Trigger SOS</button>
+            <button data-action="fall" class="danger">Trigger Fall</button>
+            <button data-action="clearalert" class="success">Clear Alert</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small id="lastUpdated">Last update: --</small>
+    </footer>
+
+    <template id="toastTemplate">
+      <div class="toast"></div>
+    </template>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
